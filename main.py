@@ -86,12 +86,40 @@ Do not include extra fields.
 
 # 4. Run the program
 if __name__ == "__main__":
-    user_text = input("Enter a task description: ")
+    print("AI Structured JSON Validator")
+    print("1. Live AI Mode")
+    print("2. Offline Validation Test")
 
-    try:
-        result = generate_task(user_text)
-        print("\nValidated JSON Output:")
-        print(result.model_dump_json(indent=4))
+    choice = input("Choose an option (1 or 2): ")
 
-    except Exception as error:
-        print(f"\nError: {error}")
+    if choice == "2":
+        sample_data = {
+            "title": "Prepare Project Report",
+            "summary": "Complete the internship project report.",
+            "priority": "High", 
+            "tags": ["AI", "Internship"],
+            "estimated_minutes": 60
+        }
+
+        try:
+            result = TaskOutput.model_validate(sample_data)
+            print("\nValidation Successful!")
+            print(result.model_dump_json(indent=4))
+
+        except ValidationError as error:
+            print("Validation Failed!")
+            print(error)
+
+    elif choice == "1":
+        user_text = input("Enter a task description: ")
+
+        try:
+            result = generate_task(user_text)
+            print("\nValidated JSON Output:")
+            print(result.model_dump_json(indent=4))
+
+        except Exception as error:
+            print(f"\nError: {error}")
+
+    else:
+        print("Invalid choice. Please select 1 or 2.")
